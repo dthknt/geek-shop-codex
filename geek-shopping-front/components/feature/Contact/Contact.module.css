@@ -1,0 +1,47 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-30);
+  align-items: start;
+}
+.form,
+.help {
+  display: grid;
+  gap: var(--space-16);
+}
+.form button {
+  justify-self: start;
+}
+.message {
+  display: grid;
+  gap: var(--space-8);
+  color: var(--text-onsurface);
+}
+.message textarea {
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--outline);
+  width: 100%;
+  resize: vertical;
+}
+.help {
+  justify-items: start;
+}
+.help h2 {
+  font-size: 1.25rem;
+}
+.help a {
+  color: var(--text-onsurface);
+  text-decoration: underline;
+  text-underline-offset: var(--space-4);
+}
+.helpIcon {
+  padding: var(--space-12);
+  font-size: 1.4rem;
+  background: var(--brand-primary);
+  color: var(--brand-secondary);
+}
+@media (max-width: 767px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}

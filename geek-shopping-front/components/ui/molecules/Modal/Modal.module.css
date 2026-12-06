@@ -1,0 +1,22 @@
+.dialog {
+  width: calc(100% - 2rem);
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: var(--space-30);
+  border: 1px solid var(--outline);
+  border-top: var(--space-8) solid var(--brand-primary);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--text-onsurface);
+}
+.dialog::backdrop {
+  background: var(--media-overlay);
+}
+.dialog h2 {
+  margin-bottom: var(--space-12);
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.footer {
+  margin-top: var(--space-24);
+}

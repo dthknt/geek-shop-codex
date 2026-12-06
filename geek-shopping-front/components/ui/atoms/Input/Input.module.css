@@ -1,0 +1,15 @@
+.field {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+  color: var(--text-onsurface);
+}
+.input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font: inherit;
+}

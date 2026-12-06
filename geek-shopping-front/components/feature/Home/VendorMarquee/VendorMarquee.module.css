@@ -1,0 +1,87 @@
+.marquee {
+  position: relative;
+  min-width: 0;
+  margin-block: var(--space-48);
+  --vendor-gap: 29px;
+  --vendors-visible: 2;
+}
+
+.viewport {
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  gap: var(--vendor-gap);
+  animation: vendor-scroll 32s linear infinite;
+}
+.viewport[data-paused='true'] .track,
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+.tile {
+  display: grid;
+  flex: 0 0 calc((100% + var(--vendor-gap)) / var(--vendors-visible) - var(--vendor-gap));
+  place-items: center;
+  padding: var(--space-24);
+  background: var(--surface);
+}
+.tile img {
+  width: 100%;
+  height: auto;
+  max-width: 150px;
+}
+
+.toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  background: var(--brand-primary);
+  color: var(--brand-secondary);
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+.toggle:hover {
+  background: var(--primary-hover);
+}
+
+@keyframes vendor-scroll {
+  to {
+    transform: translateX(calc((100% + var(--vendor-gap)) / var(--vendors-visible) * -8));
+  }
+}
+@media (min-width: 576px) {
+  .marquee {
+    --vendors-visible: 3;
+  }
+}
+@media (min-width: 768px) {
+  .marquee {
+    --vendors-visible: 4;
+  }
+}
+@media (min-width: 992px) {
+  .marquee {
+    --vendors-visible: 5;
+  }
+}
+@media (min-width: 1200px) {
+  .marquee {
+    --vendors-visible: 6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    flex-wrap: wrap;
+    animation: none;
+  }
+  .copy,
+  .toggle {
+    display: none;
+  }
+}

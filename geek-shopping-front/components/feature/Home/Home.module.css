@@ -1,0 +1,237 @@
+.page {
+  display: grid;
+  gap: var(--space-48);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-30);
+}
+
+.carousel,
+.highlight {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  align-items: center;
+  min-width: 0;
+  background: var(--brand-secondary);
+  color: var(--surface);
+  text-align: center;
+}
+
+.carousel {
+  min-height: 430px;
+}
+
+.photo {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.carousel::before,
+.highlight::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--media-overlay);
+  content: '';
+}
+
+.slideContent {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-16);
+  margin-inline: auto;
+  max-width: 42rem;
+  padding: var(--space-48) clamp(2.75rem, 7vw, 5rem);
+}
+
+.slideContent h1 {
+  color: var(--surface);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.slideContent p {
+  max-width: 27rem;
+}
+
+.slideLink {
+  margin-top: var(--space-8);
+  border: 1px solid currentColor;
+  padding: var(--space-8) var(--space-24);
+  transition:
+    background-color 180ms,
+    color 180ms;
+}
+
+.slideLink:hover {
+  background: var(--surface);
+  color: var(--brand-secondary);
+}
+
+.step {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 2.25rem;
+  height: 2.75rem;
+  place-items: center;
+  cursor: pointer;
+  transform: translateY(-50%);
+  background: var(--media-overlay);
+  color: var(--surface);
+  font-size: 1.375rem;
+}
+
+.step:hover {
+  background: var(--brand-secondary);
+}
+
+.previous {
+  inset-inline-start: var(--space-8);
+}
+
+.next {
+  inset-inline-end: var(--space-8);
+}
+
+.indicators {
+  position: absolute;
+  inset: auto 0 var(--space-12);
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.indicators button {
+  position: relative;
+  width: 1.625rem;
+  height: 1.625rem;
+  cursor: pointer;
+}
+
+.indicators button::before {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--surface);
+  content: '';
+}
+
+.indicators button[aria-pressed='true']::before {
+  background: var(--surface);
+}
+
+.highlights {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: var(--space-30);
+}
+
+.highlight {
+  min-height: 12.5rem;
+  overflow: hidden;
+}
+
+.highlight .photo {
+  transition: transform 240ms ease;
+}
+
+.highlight:focus-within .photo,
+.highlight:hover .photo {
+  transform: scale(1.04);
+}
+
+.highlightContent {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+
+.highlightContent h2 {
+  color: var(--surface);
+  font-size: clamp(1.125rem, 2vw, 1.75rem);
+}
+
+.shortcuts,
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-30);
+}
+
+.shortcuts a {
+  display: flex;
+  min-height: 6.25rem;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-24);
+  background: var(--surface);
+  color: var(--brand-secondary);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.shortcuts a:hover {
+  color: var(--text-onsurface);
+  text-decoration: underline;
+}
+
+.shortcuts a span {
+  color: var(--brand-primary);
+  font-size: 1.75rem;
+  -webkit-text-stroke: 1px var(--brand-secondary);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+@media (max-width: 991px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .highlights {
+    grid-template-rows: none;
+  }
+
+  .shortcuts,
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .page,
+  .hero,
+  .highlights,
+  .shortcuts,
+  .products {
+    gap: var(--space-16);
+  }
+
+  .carousel {
+    min-height: 340px;
+  }
+
+  .highlightContent {
+    padding-inline: var(--space-8);
+  }
+
+  .shortcuts a {
+    min-height: 4.5rem;
+    gap: var(--space-8);
+    padding-inline: var(--space-12);
+    font-size: 0.9375rem;
+  }
+
+  .shortcuts a span {
+    font-size: 1.25rem;
+  }
+}

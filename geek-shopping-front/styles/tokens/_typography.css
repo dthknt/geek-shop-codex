@@ -1,0 +1,12 @@
+@font-face {
+  font-family: Roboto;
+  src: url('/assets/fonts/roboto-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --font-family-base: Roboto, Arial, sans-serif;
+  --font-size-title: clamp(1.75rem, 3vw, 2rem);
+}

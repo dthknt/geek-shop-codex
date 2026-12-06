@@ -1,0 +1,18 @@
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  margin-block-end: var(--space-24);
+  font-size: var(--font-size-title);
+  text-transform: uppercase;
+}
+.heading::after {
+  flex: 1;
+  min-width: 1.25rem;
+  border-top: 1px dashed var(--outline);
+  content: '';
+}
+h2.heading,
+h3.heading {
+  font-size: 1.25rem;
+}

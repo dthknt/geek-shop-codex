@@ -1,0 +1,13 @@
+@font-face {
+  font-family: 'Store Icons';
+  src: url('/assets/fonts/fa-solid-900.woff2') format('woff2');
+  font-weight: 900;
+  font-display: block;
+}
+.icon {
+  display: inline-block;
+  flex: none;
+  font-family: 'Store Icons';
+  font-weight: 900;
+  line-height: 1;
+}

@@ -1,0 +1,20 @@
+.container {
+  overflow: auto;
+}
+.table {
+  width: 100%;
+  text-align: start;
+}
+.table th,
+.table td {
+  padding: var(--space-12) var(--space-16);
+  text-align: start;
+}
+.table th {
+  background: var(--brand-secondary);
+  color: var(--surface);
+}
+.table td {
+  background: var(--surface);
+  border-top: var(--space-8) solid var(--background);
+}

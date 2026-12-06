@@ -1,0 +1,31 @@
+cors:
+  originPatterns: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:8080}
+
+spring:
+  application:
+    name: geek-shopping
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/geek-shopping?useTimezone=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:test}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        check_nullability: true
+    show-sql: false
+    open-in-view: false
+
+logging:
+  level:
+    root: INFO
+
+springdoc:
+  api-docs:
+    enabled: true
+  paths-to-match:
+    - /api/**/v1/**
+  swagger-ui:
+    enabled: true
+

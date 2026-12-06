@@ -1,0 +1,118 @@
+.footer {
+  padding: var(--space-48) var(--page-gutter) 0;
+  background: var(--brand-secondary);
+  color: var(--background);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, calc((100% + var(--space-30)) / 3 - var(--space-30))) repeat(3, minmax(0, 1fr));
+  gap: var(--space-30);
+  padding-block-start: var(--space-48);
+  padding-block-end: var(--space-48);
+}
+.columns h2,
+.columns h3 {
+  color: inherit;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.columns h2 {
+  margin-block-end: var(--space-24);
+  font-size: 1.25rem;
+}
+.columns h3 {
+  margin-block: var(--space-24) var(--space-16);
+  font-size: 1rem;
+}
+.contact p {
+  margin-block-end: var(--space-24);
+}
+.contact a,
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.contact a {
+  gap: var(--space-16);
+}
+.contact a span {
+  color: var(--brand-primary);
+}
+.contact li + li,
+.links li + li {
+  margin-block-start: var(--space-8);
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.newsletter p {
+  margin-block-end: var(--space-16);
+}
+.newsletter form {
+  display: flex;
+}
+.newsletter input {
+  min-width: 0;
+  flex: 1;
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--outline);
+  background: var(--surface);
+  color: var(--text-onsurface);
+}
+.newsletter input:focus-visible {
+  outline-color: var(--brand-primary);
+}
+.newsletterStatus {
+  margin-block-start: var(--space-8);
+}
+.shortcuts {
+  display: flex;
+  gap: var(--space-8);
+}
+.shortcuts a {
+  display: grid;
+  flex: 0 0 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  background: var(--brand-primary);
+  color: var(--brand-secondary);
+}
+.shortcuts a:hover {
+  background: var(--primary-hover);
+  text-decoration: none;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+  padding-block: var(--space-24);
+  border-top: 1px solid color-mix(in srgb, var(--surface) 10%, transparent);
+}
+.bottom a {
+  color: var(--brand-primary);
+}
+.bottom img {
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 991px) {
+  .columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .contact {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

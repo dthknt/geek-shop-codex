@@ -1,0 +1,76 @@
+.catalog {
+  display: grid;
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 3.1fr);
+  gap: var(--space-30);
+}
+.filter {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  cursor: pointer;
+  color: var(--text-onsurface);
+}
+.filter + .filter {
+  margin-block-start: var(--space-12);
+}
+.filter input {
+  accent-color: var(--brand-secondary);
+}
+.results {
+  min-width: 0;
+}
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, auto) auto;
+  align-items: end;
+  gap: var(--space-16);
+  margin-block-end: var(--space-24);
+}
+.views,
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.pagination {
+  justify-content: center;
+  margin-block-start: var(--space-24);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-30);
+}
+.error {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border: 1px solid var(--error-outline);
+  background: var(--error-surface);
+  color: var(--error);
+}
+.error + * {
+  margin-block-start: var(--space-16);
+}
+@media (max-width: 991px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 440px) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .toolbar > :first-child {
+    grid-column: 1 / -1;
+  }
+  .cards {
+    gap: var(--space-12);
+  }
+}
