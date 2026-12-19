@@ -1,0 +1,19 @@
+{
+  "name": "erudio-cicd",
+  "version": "1.0.0",
+  "description": "Erudio CI/CD fundamentals and pipeline recipes for GitHub Actions and GitLab CI, from build and test to container publishing and optional deployment.",
+  "author": {
+    "name": "leandrocgsi"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Erudio CI/CD Core",
+    "shortDescription": "CI/CD skills for GitHub Actions and GitLab CI",
+    "developerName": "Erudio",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Explique o que o plugin Erudio CI/CD Core pode fazer.",
+      "Crie um workflow do GitHub Actions para compilar e testar este projeto."
+    ]
+  }
+}

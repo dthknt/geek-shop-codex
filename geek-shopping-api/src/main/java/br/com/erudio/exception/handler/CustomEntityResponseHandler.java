@@ -7,6 +7,7 @@ import java.util.Map;
 
 import br.com.erudio.exception.BadRequestException;
 import br.com.erudio.exception.ExceptionResponse;
+import br.com.erudio.exception.InvalidProductImageException;
 import br.com.erudio.exception.RequiredObjectIsNullException;
 import br.com.erudio.exception.ResourceNotFoundException;
 import org.slf4j.Logger;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 @ControllerAdvice
@@ -76,6 +78,24 @@ public class CustomEntityResponseHandler extends ResponseEntityExceptionHandler 
             HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         var problem = ProblemDetail.forStatusAndDetail(status, "O corpo da requisição deve conter um JSON válido.");
         return handleExceptionInternal(ex, problem, headers, status, request);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleMaxUploadSizeExceededException(
+            MaxUploadSizeExceededException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return handleExceptionInternal(ex, imageProblem(status, "A imagem deve ter no máximo 5 MB."),
+                headers, status, request);
+    }
+
+    @ExceptionHandler(InvalidProductImageException.class)
+    public ProblemDetail handleInvalidProductImage(InvalidProductImageException ex) {
+        return imageProblem(ex.getStatus(), ex.getMessage());
+    }
+
+    private ProblemDetail imageProblem(HttpStatusCode status, String message) {
+        var problem = ProblemDetail.forStatusAndDetail(status, "Falha na validação da imagem");
+        problem.setProperty("errors", Map.of("image", message));
+        return problem;
     }
 
     @ExceptionHandler(ResourceNotFoundException.class)

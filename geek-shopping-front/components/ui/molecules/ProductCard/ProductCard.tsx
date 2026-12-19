@@ -1,6 +1,9 @@
+/* Exibe a imagem, o preço e as ações de um produto em um card da loja. */
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 import { formatPrice, type Product } from '@/app/core/models/product';
 import { useCart } from '@/app/store/modules/cart/useCart';
 import Icon, { type IconName } from '@/components/ui/atoms/Icon/Icon';
@@ -15,7 +18,16 @@ function productIcon(name: string): IconName {
   return 'box';
 }
 
-export default function ProductCard({ product, onDetails }: { product: Product; onDetails?: () => void }) {
+export default function ProductCard({
+  product,
+  imageUrl,
+  onDetails,
+}: {
+  product: Product;
+  imageUrl?: string | null;
+  onDetails?: () => void;
+}) {
+  const [failedImageUrl, setFailedImageUrl] = useState<string>();
   const quantity = useCart((state) => state.items.find((item) => item.product.id === product.id)?.quantity ?? 0);
   const add = useCart((state) => state.add);
   const catalogUrl = '/products?' + new URLSearchParams({ q: product.name }).toString();
@@ -23,7 +35,18 @@ export default function ProductCard({ product, onDetails }: { product: Product; 
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        <Icon name={productIcon(product.name)} />
+        {imageUrl && imageUrl !== failedImageUrl ? (
+          <Image
+            src={imageUrl}
+            alt=""
+            fill
+            unoptimized
+            className={styles.image}
+            onError={() => setFailedImageUrl(imageUrl)}
+          />
+        ) : (
+          <Icon name={productIcon(product.name)} />
+        )}
       </div>
       <div className={styles.body}>
         <h2>

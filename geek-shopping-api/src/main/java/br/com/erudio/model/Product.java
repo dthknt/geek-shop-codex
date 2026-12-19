@@ -2,6 +2,8 @@ package br.com.erudio.model;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.Objects;
 
 import jakarta.persistence.Column;
@@ -9,6 +11,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
 @Entity
@@ -30,6 +34,16 @@ public class Product implements Serializable {
 
     @Column(name = "price", nullable = false, precision = 65, scale = 2)
     private BigDecimal price;
+
+    @Lob
+    @Column(name = "image_data", updatable = false)
+    private byte[] imageData;
+
+    @Column(name = "image_media_type", length = 16, updatable = false)
+    private String imageMediaType;
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
 
     public Product() {}
 
@@ -63,6 +77,16 @@ public class Product implements Serializable {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
+    }
+
+    public void attachImage(byte[] data, String mediaType) {
+        imageData = data;
+        imageMediaType = mediaType;
+    }
+
+    @PrePersist
+    private void registerCreation() {
+        createdAt = LocalDateTime.now(ZoneOffset.UTC);
     }
 
     @Override

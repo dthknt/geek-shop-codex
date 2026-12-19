@@ -1,0 +1,35 @@
+[plugins."erudio-cicd@erudio-05"]
+enabled = true
+
+[plugins."erudio-devops@erudio-05"]
+enabled = true
+
+[plugins."erudio-frontend@erudio-05"]
+enabled = true
+
+[plugins."erudio-spring-boot@erudio-05"]
+enabled = true
+
+[marketplaces.erudio-marketplace]
+source_type = "local"
+source = "E:/Cursos/Erudio/05/erudio"
+
+[plugins."erudio@erudio-marketplace"]
+enabled = true
+
+[agents.code-reviewer]
+description = "Review GeekShopping story changes for correctness, API compatibility, and adherence to project specs and Erudio coding skills."
+config_file = "../erudio/agents/code-reviewer.toml"
+
+[agents.perf-reviewer]
+description = "Review GeekShopping story changes for concrete backend query, payload, and frontend runtime or bundle performance risks."
+config_file = "../erudio/agents/perf-reviewer.toml"
+
+[agents.security-reviewer]
+description = "Perform a defensive, read-only security review of GeekShopping story changes across the API, data boundaries, and storefront."
+config_file = "../erudio/agents/security-reviewer.toml"
+
+[agents.tech-debt-reviewer]
+description = "Detect maintainability debt and antipatterns in a GeekShopping story stage or an explicitly scoped file or directory."
+config_file = "../erudio/agents/tech-debt-reviewer.toml"
+

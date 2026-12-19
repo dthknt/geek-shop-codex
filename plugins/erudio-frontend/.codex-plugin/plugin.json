@@ -1,0 +1,12 @@
+{
+  "name": "erudio-frontend",
+  "description": "Scaffold new Next.js + TypeScript frontend projects from scratch following a validated architecture — feature-folder pattern, TanStack Query + Zustand, Axios, neutral design system, i18n-safe naming convention. Basic and advanced (Docker, dual build mode, richer design system) variants.",
+  "version": "2.0.0",
+  "author": {
+    "name": "leandrocgsi"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Erudio Frontend Premium"
+  }
+}

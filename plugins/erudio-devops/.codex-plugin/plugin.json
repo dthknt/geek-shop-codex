@@ -1,0 +1,12 @@
+{
+  "name": "erudio-devops",
+  "description": "Docker, Docker Compose and Kubernetes fundamentals, plus dockerizing real applications across multiple stacks (Java/Spring Boot, Kotlin/Spring Boot, Groovy/Spring Boot, ASP.NET, Node.js/React, Next.js, FastAPI/Python) in the erudio style — for the Docker/Kubernetes courses, independent of any single backend course. CI/CD pipelines are a separate companion plugin, erudio-cicd.",
+  "version": "1.0.0",
+  "author": {
+    "name": "leandrocgsi"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Erudio DevOps"
+  }
+}

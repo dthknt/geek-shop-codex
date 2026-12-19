@@ -1,0 +1,9 @@
+{
+  "name": "erudio",
+  "version": "1.0.0",
+  "description": "Plan GeekShopping stories and define the shared workflow for implementing and reviewing them.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Erudio"
+  }
+}

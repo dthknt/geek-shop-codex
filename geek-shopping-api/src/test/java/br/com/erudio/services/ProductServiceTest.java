@@ -7,6 +7,7 @@ import br.com.erudio.data.dto.ProductDTO;
 import br.com.erudio.exception.RequiredObjectIsNullException;
 import br.com.erudio.exception.ResourceNotFoundException;
 import br.com.erudio.mapper.ProductMapper;
+import br.com.erudio.services.impl.ProductServiceImpl;
 import br.com.erudio.model.Product;
 import br.com.erudio.repository.ProductRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,7 +34,7 @@ class ProductServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new ProductService(repository, Mappers.getMapper(ProductMapper.class));
+        service = new ProductServiceImpl(repository, Mappers.getMapper(ProductMapper.class));
     }
 
     @Test

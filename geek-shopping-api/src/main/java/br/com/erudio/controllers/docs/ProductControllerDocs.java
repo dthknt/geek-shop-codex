@@ -6,6 +6,7 @@ import br.com.erudio.data.dto.ProductDTO;
 import br.com.erudio.exception.ExceptionResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.headers.Header;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -61,6 +62,7 @@ public interface ProductControllerDocs {
             summary = "Cadastra um produto",
             responses = {
                     @ApiResponse(responseCode = "201", description = "Produto cadastrado",
+                            headers = @Header(name = "Location", schema = @Schema(type = "string", format = "uri")),
                             content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                                 schema = @Schema(implementation = ProductDTO.class))),
                     @ApiResponse(responseCode = "400", description = "Requisição inválida",

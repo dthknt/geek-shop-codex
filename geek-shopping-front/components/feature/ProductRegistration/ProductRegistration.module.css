@@ -1,0 +1,38 @@
+/* Organiza os campos, as mensagens e as ações do cadastro local. */
+.form {
+  display: grid;
+  gap: var(--space-16);
+  max-width: 42rem;
+}
+.form fieldset {
+  display: grid;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.description {
+  display: grid;
+  gap: var(--space-8);
+}
+.description textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--outline);
+  padding: var(--space-12);
+  background: var(--surface);
+  color: var(--text-onsurface);
+}
+.help {
+  color: var(--text-muted);
+}
+.error,
+.form p[id$='-error'] {
+  color: var(--error);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+}

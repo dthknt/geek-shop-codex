@@ -1,0 +1,12 @@
+{
+  "name": "erudio-spring-boot",
+  "description": "Build Spring Boot applications following the erudio style and best practices — flat-by-layer packages, no Lombok, JWT auth, HATEOAS, Swagger/OpenAPI, Flyway migrations, testing (JUnit/Mockito + Testcontainers/REST Assured), file import/export and more.",
+  "version": "2.0.0",
+  "author": {
+    "name": "leandrocgsi"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Erudio Spring Boot"
+  }
+}

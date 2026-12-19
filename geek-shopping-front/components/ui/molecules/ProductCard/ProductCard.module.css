@@ -1,3 +1,4 @@
+/* Define o layout do card e da área reservada à imagem do produto. */
 .card {
   height: 100%;
   display: flex;
@@ -6,12 +7,16 @@
   color: var(--text-onsurface);
 }
 .media {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
   border-bottom: 1px solid var(--background);
   color: var(--brand-secondary);
   font-size: clamp(2rem, 7vw, 4rem);
+}
+.image {
+  object-fit: contain;
 }
 .media span {
   transition: transform 180ms ease;

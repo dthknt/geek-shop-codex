@@ -1,0 +1,56 @@
+{
+  "name": "erudio-05",
+  "interface": {
+    "displayName": "Erudio - Projeto 05"
+  },
+  "plugins": [
+    {
+      "name": "erudio-cicd",
+      "source": {
+        "source": "local",
+        "path": "./plugins/erudio-cicd"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "erudio-devops",
+      "source": {
+        "source": "local",
+        "path": "./plugins/erudio-devops"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "erudio-frontend",
+      "source": {
+        "source": "local",
+        "path": "./plugins/erudio-frontend"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "erudio-spring-boot",
+      "source": {
+        "source": "local",
+        "path": "./plugins/erudio-spring-boot"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

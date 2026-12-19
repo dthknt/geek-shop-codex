@@ -1,3 +1,4 @@
+/* Organiza as seções, vitrines e controles de navegação da Home. */
 .page {
   display: grid;
   gap: var(--space-48);
@@ -156,6 +157,24 @@
 }
 
 .shortcuts,
+.catalogHeader,
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+.catalogHeader {
+  margin-bottom: var(--space-16);
+}
+.lastQuery {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.pagination {
+  justify-content: center;
+  margin-top: var(--space-16);
+}
 .products {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

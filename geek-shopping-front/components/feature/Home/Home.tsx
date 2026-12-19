@@ -1,13 +1,15 @@
+/* Compõe a Home da loja com as vitrines de produtos recentes e do catálogo. */
 'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import ProductCard from '@/components/ui/molecules/ProductCard/ProductCard';
 import Button from '@/components/ui/atoms/Button/Button';
 import Icon, { type IconName } from '@/components/ui/atoms/Icon/Icon';
 import ShopHeading from '@/components/ui/molecules/ShopHeading/ShopHeading';
-import { useProducts } from '@/hooks/useProducts/useProducts';
+import { useRecentProducts } from '@/hooks/useCatalog/useCatalog';
+import AllProductsSection from './AllProductsSection';
+import CatalogProductGrid from './CatalogProductGrid';
 import VendorMarquee from './VendorMarquee/VendorMarquee';
 import styles from './Home.module.css';
 
@@ -106,9 +108,8 @@ function FeaturedCarousel() {
   );
 }
 
-export default function Home() {
-  const { data, isPending, isError, isFetching, refetch } = useProducts();
-  const featured = data?.slice(0, 4);
+export default function Home({ showProductRegistration = false }: { showProductRegistration?: boolean }) {
+  const { data: featured, isPending, isError, isFetching, refetch } = useRecentProducts();
 
   return (
     <main className={`shopPage ${styles.page}`}>
@@ -146,6 +147,13 @@ export default function Home() {
 
       <section aria-label="Produtos em destaque">
         <ShopHeading>Produtos em destaque</ShopHeading>
+        {showProductRegistration ? (
+          <div className={styles.catalogHeader}>
+            <Link className="shopButton" href="/products/new">
+              Cadastrar produto
+            </Link>
+          </div>
+        ) : null}
         {isPending ? (
           <p className="shopPanel" role="status">
             Carregando produtos…
@@ -160,17 +168,10 @@ export default function Home() {
           </div>
         ) : null}
         {featured?.length === 0 ? <p className="shopPanel">Nenhum produto está disponível no momento.</p> : null}
-        {featured?.length ? (
-          <ul className={styles.products}>
-            {featured.map((product) => (
-              <li key={product.id}>
-                <ProductCard product={product} />
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        {featured?.length ? <CatalogProductGrid products={featured} /> : null}
       </section>
       <VendorMarquee />
+      <AllProductsSection />
     </main>
   );
 }
