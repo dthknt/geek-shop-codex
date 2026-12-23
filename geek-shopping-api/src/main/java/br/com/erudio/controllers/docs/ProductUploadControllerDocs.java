@@ -19,7 +19,7 @@ import org.springframework.web.multipart.MultipartFile;
 public interface ProductUploadControllerDocs {
 
     @Operation(summary = "Cadastra um produto com imagem",
-            description = "Envie os dados na parte product como application/json e a imagem JPEG, PNG ou WebP "
+            description = "Envie os dados na parte product como application/json e a imagem JPEG, PNG estático ou WebP "
                     + "na parte image, com até 5 MB e 20 megapixels no total dos quadros. "
                     + "Operação disponível no perfil local.")
     @ApiResponse(responseCode = "201", description = "Produto cadastrado",

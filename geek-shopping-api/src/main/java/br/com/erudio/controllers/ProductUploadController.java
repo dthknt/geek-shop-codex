@@ -1,10 +1,11 @@
 /* Habilita o cadastro com imagem somente no perfil local de desenvolvimento. */
 package br.com.erudio.controllers;
 
+import br.com.erudio.config.ProductRoutes;
 import br.com.erudio.controllers.docs.ProductUploadControllerDocs;
 import br.com.erudio.data.dto.ProductDTO;
-import br.com.erudio.services.ProductCatalogService;
 import br.com.erudio.services.ProductService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -16,7 +17,8 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @RestController
 @Profile("local")
-@RequestMapping(ProductCatalogService.PRODUCT_PATH)
+@RequestMapping(ProductRoutes.ROOT)
+@Tag(name = "Product")
 public class ProductUploadController implements ProductUploadControllerDocs {
 
     private final ProductService service;
@@ -31,7 +33,7 @@ public class ProductUploadController implements ProductUploadControllerDocs {
     public ResponseEntity<ProductDTO> createWithImage(ProductDTO product, MultipartFile image) {
         var created = service.createWithImage(product, image);
         var location = ServletUriComponentsBuilder.fromCurrentContextPath()
-                .path(ProductCatalogService.PRODUCT_PATH + "/{id}")
+                .path(ProductRoutes.ROOT + "/{id}")
                 .buildAndExpand(created.getId()).toUri();
         return ResponseEntity.created(location).body(created);
     }

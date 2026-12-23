@@ -3,6 +3,7 @@ package br.com.erudio.services.impl;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.imageio.ImageIO;
@@ -19,6 +20,9 @@ final class ProductImageReader {
     private static final int MAX_IMAGE_BYTES = 5 * 1024 * 1024;
     private static final int MAX_IMAGE_MEGAPIXELS = 20;
     private static final long MAX_IMAGE_PIXELS = MAX_IMAGE_MEGAPIXELS * 1_000_000L;
+    private static final int PNG_SIGNATURE_SIZE = 8;
+    private static final int PNG_ANIMATION_CONTROL = 0x6163544C;
+    private static final int PNG_IMAGE_DATA = 0x49444154;
 
     private ProductImageReader() {}
 
@@ -50,7 +54,10 @@ final class ProductImageReader {
             try {
                 String mediaType = switch (reader.getFormatName().toUpperCase(Locale.ROOT)) {
                     case "JPEG" -> "image/jpeg";
-                    case "PNG" -> "image/png";
+                    case "PNG" -> {
+                        validateStaticPng(data);
+                        yield "image/png";
+                    }
                     case "WEBP" -> "image/webp";
                     default -> throw invalidImage();
                 };
@@ -75,6 +82,26 @@ final class ProductImageReader {
                 reader.dispose();
             }
         }
+    }
+
+    private static void validateStaticPng(byte[] data) {
+        var chunks = ByteBuffer.wrap(data).position(PNG_SIGNATURE_SIZE);
+        while (chunks.remaining() >= 3 * Integer.BYTES) {
+            int length = chunks.getInt();
+            int type = chunks.getInt();
+            if (length < 0 || length > chunks.remaining() - Integer.BYTES) {
+                throw invalidImage();
+            }
+            if (type == PNG_ANIMATION_CONTROL) {
+                throw new InvalidProductImageException(HttpStatus.BAD_REQUEST,
+                        "Envie um PNG estático ou uma animação em WebP.");
+            }
+            if (type == PNG_IMAGE_DATA) {
+                return;
+            }
+            chunks.position(chunks.position() + length + Integer.BYTES);
+        }
+        throw invalidImage();
     }
 
     private static long validateFrame(ImageReader reader, int index, long remainingPixels) throws IOException {

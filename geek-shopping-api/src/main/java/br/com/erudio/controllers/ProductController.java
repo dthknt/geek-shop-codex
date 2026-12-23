@@ -3,6 +3,7 @@ package br.com.erudio.controllers;
 import java.net.URI;
 import java.util.List;
 
+import br.com.erudio.config.ProductRoutes;
 import br.com.erudio.controllers.docs.ProductControllerDocs;
 import br.com.erudio.data.dto.ProductDTO;
 import br.com.erudio.services.ProductService;
@@ -20,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @RestController
-@RequestMapping("/api/product/v1")
+@RequestMapping(ProductRoutes.ROOT)
 @Tag(name = "Product", description = "Gerenciamento de produtos")
 public class ProductController implements ProductControllerDocs {
 

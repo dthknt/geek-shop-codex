@@ -3,6 +3,8 @@
 /.next/
 /out/
 /coverage/
+/test-results/
+/.geek-e2e-*/
 *.tsbuildinfo
 next-env.d.ts
 .env*

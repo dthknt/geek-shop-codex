@@ -1,6 +1,16 @@
 # Geek Shopping API
 
-API de produtos com Java 25, Spring Boot, Maven, MySQL, MapStruct e Flyway.
+API REST de produtos do Geek Shopping.
+
+## Stack principal
+
+- **Java 25 e Maven** — linguagem e build.
+- **Spring Boot 4.2, Spring MVC e Spring HATEOAS** — API REST e paginação em HAL.
+- **Spring Data JPA, Hibernate e MySQL 8.4** — persistência relacional.
+- **Flyway** — migrações versionadas do banco.
+- **MapStruct** — mapeamento entre entidades e DTOs.
+- **springdoc-openapi e Swagger UI** — documentação da API.
+- **JUnit 5, REST Assured e Testcontainers** — testes automatizados, incluindo integração HTTP com MySQL descartável.
 
 ## Executar
 

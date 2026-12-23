@@ -1,5 +1,6 @@
 package br.com.erudio;
 
+import br.com.erudio.integrationtests.MySqlTestDatabase;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
@@ -13,8 +14,7 @@ class StartupTests {
 
     @Container
     @ServiceConnection
-    static MySQLContainer database = new MySQLContainer("mysql:8.4")
-            .withConfigurationOverride("mysql-default-conf");
+    static MySQLContainer database = MySqlTestDatabase.create();
 
     @Test
     void contextLoads() {
